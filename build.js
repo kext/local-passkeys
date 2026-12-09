@@ -5,6 +5,7 @@ $.cwd(import.meta.dir);
 await $`bun fmt`;
 await $`bunx web-ext lint`;
 await $`bunx web-ext build --overwrite-dest --ignore-files \
+  'README.md' \
   'build.js' \
   'bun.lock' \
   'bun.lockb' \
@@ -14,4 +15,5 @@ await $`bunx web-ext build --overwrite-dest --ignore-files \
   'tests/**' \
   'screenshots/**' \
   'coverage/**' \
-  'output/**'`;
+  'output/**' \
+  'node_modules/**'`;
