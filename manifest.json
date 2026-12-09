@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Local Passkeys",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Create and use passkeys stored locally in Firefox, protected by a PIN or password. No account, server, or companion app required.",
   "developer": {
     "name": "kext",
