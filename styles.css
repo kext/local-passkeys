@@ -450,15 +450,8 @@ select.field {
   }
 }
 @media (forced-colors: active) {
-  .button {
-    border: 1px solid ButtonText;
-    background: ButtonFace;
-    color: ButtonText;
-  }
-  .field:focus {
-    outline: 2px solid Highlight;
-  }
+  .button.busy::before,
   .icon {
-    background: CanvasText;
+    background: currentColor;
   }
 }
