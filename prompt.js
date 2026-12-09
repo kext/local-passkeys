@@ -129,4 +129,9 @@ byId("approval").addEventListener("submit", (event) => {
     replaceExisting,
   });
 });
+byId("native").addEventListener("click", (event) => {
+  event.preventDefault();
+  clearSecrets();
+  port.postMessage({ kind: "fallback" });
+});
 window.addEventListener("pagehide", clearSecrets);

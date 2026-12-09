@@ -137,6 +137,10 @@ browser.runtime.onConnect.addListener((port) => {
         cancel(request);
         return;
       }
+      if (message?.kind === "fallback") {
+        if (pending === request) finish(request, { fallback: true });
+        return;
+      }
       if (message?.kind !== "approve" || pending !== request || request.busy)
         return;
       request.busy = true;
@@ -246,6 +250,10 @@ browser.runtime.onConnect.addListener((port) => {
         message.options,
         origin,
       );
+      if (message.operation === "get" && !request.prepared.records.length) {
+        finish(request, { fallback: true });
+        return;
+      }
       if (message.operation === "create") {
         request.replacementCount = (await App.storage.list()).filter(
           (record) =>
