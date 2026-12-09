@@ -134,4 +134,7 @@ byId("native").addEventListener("click", (event) => {
   clearSecrets();
   port.postMessage({ kind: "fallback" });
 });
+for (const id of ["secret", "confirm"])
+  for (const type of ["copy", "cut"])
+    byId(id).addEventListener(type, (event) => event.preventDefault());
 window.addEventListener("pagehide", clearSecrets);

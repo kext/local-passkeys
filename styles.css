@@ -176,6 +176,7 @@ a {
 .field.secret {
   font-size: 16px;
   letter-spacing: 2px;
+  -webkit-text-security: disc;
 }
 select.field {
   padding-right: 30px;

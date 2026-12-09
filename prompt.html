@@ -25,10 +25,11 @@
         <input
           id="secret"
           class="field secret"
-          type="password"
+          type="text"
           required
           maxlength="1024"
           autocomplete="off"
+          autocapitalize="off"
           spellcheck="false"
         />
         <div id="confirmation" hidden>
@@ -36,9 +37,12 @@
           <input
             id="confirm"
             class="field secret"
-            type="password"
+            type="text"
+            required
             maxlength="1024"
             autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
           />
           <p class="hint">
             Use a long secret. Short PINs offer limited protection against
