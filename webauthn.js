@@ -17,10 +17,13 @@ App.webauthn = {
         "SecurityError",
       );
     const extensions = options.extensions || {};
-    if (Object.keys(extensions).some((name) => name !== "credProps"))
-      App.fail(
-        "This version does not support the requested WebAuthn extensions.",
-      );
+    if (typeof extensions !== "object" || Array.isArray(extensions))
+      App.fail("Invalid extensions.", "TypeError");
+    if (
+      extensions.appidExclude !== undefined &&
+      typeof extensions.appidExclude !== "string"
+    )
+      App.fail("Invalid appidExclude value.", "TypeError");
     const verification =
       operation === "create"
         ? options.authenticatorSelection?.userVerification
@@ -146,9 +149,10 @@ App.webauthn = {
         ["attStmt", new Map()],
       ]),
     );
-    const extensions = request.options.extensions?.credProps
-      ? { credProps: { rk: true } }
-      : {};
+    const requested = request.options.extensions || {};
+    const extensions = {};
+    if (requested.credProps) extensions.credProps = { rk: true };
+    if (requested.appidExclude !== undefined) extensions.appidExclude = false;
     return {
       record,
       result: {
